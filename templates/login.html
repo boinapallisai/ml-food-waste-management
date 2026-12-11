@@ -1,15 +1,31 @@
 {% extends "base.html" %}
 {% block title %}Login{% endblock %}
 {% block content %}
-<div class="card" style="max-width:420px;margin:3rem auto;">
-  <h1>Login</h1>
-  <form method="post">
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" required>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required>
-    <button type="submit" style="margin-top:1rem;">Login</button>
-  </form>
-  <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-</div>
+<section class="auth-shell">
+  <div class="auth-story">
+    <a class="brand" href="{{ url_for('login') }}" aria-label="FoodShare">
+      <span class="brand-mark" aria-hidden="true">F</span>
+    </a>
+    <div>
+      <p class="eyebrow" style="color:#91c39d;">Better together</p>
+      <h1>Keep good food in good hands.</h1>
+      <p>Connect surplus food with people and organizations that can put it to use.</p>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in</h1>
+      <p>Continue to your FoodShare dashboard.</p>
+      <form method="post">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="full-button" type="submit">Sign in</button>
+      </form>
+      <p class="auth-link">New to FoodShare? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </div>
+</section>
 {% endblock %}

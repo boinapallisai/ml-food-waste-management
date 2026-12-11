@@ -1,31 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Donor Dashboard{% endblock %}
 {% block content %}
-<h1>Donor Dashboard</h1>
-<div class="card">
-  <h2>Add food listing</h2>
-  <form action="{{ url_for('add_food') }}" method="post">
-    <label for="item_name">Item name</label>
-    <input id="item_name" name="item_name" required>
-    <label for="quantity">Quantity</label>
-    <input id="quantity" name="quantity" required>
-    <label for="expiry_time">Expiry time</label>
-    <input id="expiry_time" name="expiry_time" required>
-    <label for="location">Location</label>
-    <input id="location" name="location" required>
-    <input name="latitude" type="hidden">
-    <input name="longitude" type="hidden">
-    <button type="submit" style="margin-top:1rem;">Add food</button>
-  </form>
+<div class="page-heading">
+  <div><p class="eyebrow">Donor dashboard</p><h1>Share what you have.</h1></div>
 </div>
-<div class="card">
-  <h2>My listings</h2>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow" style="color:#91c39d;">Create a listing</p>
+    <h2 style="font-size:28px;margin-bottom:18px;">Add surplus food</h2>
+    <form action="{{ url_for('add_food') }}" method="post">
+      <div class="form-row">
+        <div><label for="item_name">Food item</label><input id="item_name" name="item_name" placeholder="Fresh vegetables" required></div>
+        <div><label for="quantity">Quantity</label><input id="quantity" name="quantity" placeholder="5 kg or 10 meals" required></div>
+      </div>
+      <div class="form-row">
+        <div><label for="expiry_time">Expiry or pickup time</label><input id="expiry_time" name="expiry_time" placeholder="Today at 6 PM" required></div>
+        <div><label for="location">Pickup location</label><input id="location" name="location" placeholder="Area or address" required></div>
+      </div>
+      <input name="latitude" type="hidden"><input name="longitude" type="hidden">
+      <button type="submit" style="margin-top:18px;">Publish listing</button>
+    </form>
+  </div>
+  <aside class="hero-stat"><strong>{{ food_listings|length }}</strong><span>active and previous donations</span></aside>
+</section>
+<section class="card table-wrap">
+  <h2 style="margin-bottom:18px;">My listings</h2>
   {% if food_listings %}
   <table>
     <thead><tr><th>Item</th><th>Quantity</th><th>Expiry</th><th>Location</th><th>Status</th></tr></thead>
     <tbody>
     {% for food in food_listings %}
-      <tr><td>{{ food.item_name }}</td><td>{{ food.quantity }}</td><td>{{ food.expiry_time }}</td><td>{{ food.location }}</td><td class="status">{{ food.status }}</td></tr>
+      <tr><td><strong>{{ food.item_name }}</strong></td><td>{{ food.quantity }}</td><td>{{ food.expiry_time }}</td><td>{{ food.location }}</td><td><span class="status-pill {{ food.status|lower }}">{{ food.status }}</span></td></tr>
     {% endfor %}
     </tbody>
   </table>

@@ -1,26 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Home User Dashboard{% endblock %}
 {% block content %}
-<h1>Recipe Suggestions</h1>
-<div class="card">
-  <form id="recipe-form">
-    <label for="ingredients">Ingredients</label>
-    <input id="ingredients" name="ingredients" placeholder="rice, tomatoes, lentils" required>
-    <label for="preferences">Preferences</label>
-    <input id="preferences" name="preferences" placeholder="Indian, vegetarian, quick">
-    <button type="button" id="match-button" style="margin-top:1rem;">Find recipes</button>
-    <button type="button" id="generate-button" style="margin-top:1rem;">Generate AI recipe</button>
-  </form>
+<div class="page-heading">
+  <div><p class="eyebrow">Home kitchen</p><h1>Make the most of ingredients.</h1></div>
 </div>
-<div id="recipe-results"></div>
+<section class="recipe-panel">
+  <div class="card">
+    <h2>What do you have?</h2>
+    <p class="subtle">Add the ingredients and preferences you want to cook with.</p>
+    <form id="recipe-form">
+      <label for="ingredients">Ingredients</label>
+      <input id="ingredients" name="ingredients" placeholder="rice, tomatoes, lentils" required>
+      <label for="preferences">Preferences</label>
+      <input id="preferences" name="preferences" placeholder="Indian, vegetarian, quick">
+      <button type="button" id="match-button" class="full-button">Find matching recipes</button>
+      <button type="button" id="generate-button" class="button-secondary full-button">Generate AI recipe</button>
+    </form>
+  </div>
+  <div>
+    <div id="recipe-results" class="recipe-results"></div>
+  </div>
+</section>
 <script>
 async function postForm(url, data) {
   const response = await fetch(url, {method:'POST', body:new URLSearchParams(data)});
   return {ok:response.ok, body:await response.json()};
 }
 function recipeHtml(recipe) {
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[char]);
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.join(', ') : recipe.ingredients;
-  return `<article class="card"><h2>${recipe.title || 'Recipe'}</h2>${recipe.image ? `<img src="${recipe.image}" alt="" style="max-width:300px;max-height:200px;">` : ''}<p><strong>Ingredients:</strong> ${ingredients || ''}</p><p><strong>Instructions:</strong> ${Array.isArray(recipe.instructions) ? recipe.instructions.join(' ') : (recipe.instructions || '')}</p></article>`;
+  const instructions = Array.isArray(recipe.instructions) ? recipe.instructions.join(' ') : recipe.instructions;
+  return `<article class="card recipe-result">${recipe.image ? `<img src="${escapeHtml(recipe.image)}" alt="">` : ''}<div class="recipe-body"><h2>${escapeHtml(recipe.title || 'Recipe')}</h2><p><strong>Ingredients</strong><br>${escapeHtml(ingredients || '')}</p><p><strong>Method</strong><br>${escapeHtml(instructions || '')}</p></div></article>`;
 }
 document.getElementById('match-button').addEventListener('click', async () => {
   const result = await postForm('{{ url_for("recommend_recipes") }}', {ingredients:document.getElementById('ingredients').value});

@@ -1,13 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Choose Role{% endblock %}
 {% block content %}
-<div class="card" style="max-width:640px;margin:2rem auto;">
-  <h1>Choose your role</h1>
+<div class="card" style="max-width:760px;margin:40px auto;">
+  <p class="eyebrow">One account, multiple ways to help</p>
+  <h1 style="font-family:'Manrope',sans-serif;">Choose your role</h1>
+  <p class="subtle">You can switch roles later from the navigation menu.</p>
   <form method="post">
-    <label><input type="radio" name="role" value="donor" required> Donor</label>
-    <label><input type="radio" name="role" value="recipient" required> Recipient</label>
-    <label><input type="radio" name="role" value="home_user" required> Home User</label>
-    <button type="submit" style="margin-top:1rem;">Continue</button>
+    <div class="role-options">
+      <div class="role-option"><input id="donor" type="radio" name="role" value="donor" required><label for="donor"><span class="role-option-icon">📦</span><strong>Donor</strong><span>Share surplus food</span></label></div>
+      <div class="role-option"><input id="recipient" type="radio" name="role" value="recipient" required><label for="recipient"><span class="role-option-icon">🤝</span><strong>Recipient</strong><span>Discover available food</span></label></div>
+      <div class="role-option"><input id="home" type="radio" name="role" value="home_user" required><label for="home"><span class="role-option-icon">🍲</span><strong>Home user</strong><span>Find recipe ideas</span></label></div>
+    </div>
+    <button type="submit" class="full-button">Continue</button>
   </form>
 </div>
 {% endblock %}

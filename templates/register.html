@@ -1,17 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Register{% endblock %}
 {% block content %}
-<div class="card" style="max-width:420px;margin:3rem auto;">
-  <h1>Create account</h1>
-  <form method="post">
-    <label for="name">Name</label>
-    <input id="name" name="name" required>
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" required>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required>
-    <button type="submit" style="margin-top:1rem;">Register</button>
-  </form>
-  <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
-</div>
+<section class="auth-shell">
+  <div class="auth-story">
+    <a class="brand" href="{{ url_for('login') }}" aria-label="FoodShare">
+      <span class="brand-mark" aria-hidden="true">F</span>
+    </a>
+    <div>
+      <p class="eyebrow" style="color:#91c39d;">Join the movement</p>
+      <h1>Small shares. Real impact.</h1>
+      <p>Create an account to donate, receive, or discover useful recipes from everyday ingredients.</p>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <p class="eyebrow">Get started</p>
+      <h1>Create account</h1>
+      <p>Set up your profile in a few seconds.</p>
+      <form method="post">
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
+        <button class="full-button" type="submit">Create account</button>
+      </form>
+      <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+  </div>
+</section>
 {% endblock %}

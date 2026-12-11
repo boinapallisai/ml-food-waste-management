@@ -4,43 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Food Waste Management{% endblock %}</title>
-  <style>
-    :root { --green:#2f855a; --green-dark:#276749; --light:#f7faf7; --border:#dfe7df; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial,sans-serif; background:var(--light); color:#1a202c; }
-    nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 5%; background:#fff; border-bottom:1px solid var(--border); }
-    nav a, nav strong { color:var(--green-dark); text-decoration:none; }
-    .nav-links { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; }
-    main { max-width:1100px; margin:2rem auto; padding:0 1rem; }
-    .card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
-    form label { display:block; margin:.75rem 0 .25rem; font-weight:bold; }
-    input, textarea, select { width:100%; padding:.65rem; border:1px solid #bdcbbf; border-radius:6px; }
-    button, .button { display:inline-block; border:0; border-radius:6px; padding:.65rem 1rem; background:var(--green); color:#fff; cursor:pointer; text-decoration:none; }
-    button:hover, .button:hover { background:var(--green-dark); }
-    table { width:100%; border-collapse:collapse; background:#fff; }
-    th, td { padding:.75rem; border:1px solid var(--border); text-align:left; }
-    .flash { padding:.75rem 1rem; border-radius:6px; margin-bottom:.75rem; }
-    .success { background:#c6f6d5; }.danger { background:#fed7d7; }.warning { background:#feebc8; }.info { background:#bee3f8; }
-    .muted { color:#718096; }.status { font-weight:bold; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
   {% if session.user_id %}
-  <nav>
-    <strong><a href="{{ url_for('index') }}">Food Share</a></strong>
-    <div class="nav-links">
-      {% if session.user_role == 'donor' %}<a href="{{ url_for('donor_dashboard') }}">Donor</a>{% endif %}
-      {% if session.user_role == 'recipient' %}<a href="{{ url_for('recipient_dashboard') }}">Recipient</a>{% endif %}
-      {% if session.user_role == 'home_user' %}<a href="{{ url_for('home_user_dashboard') }}">Home</a>{% endif %}
-      <a href="{{ url_for('blockchain_history') }}">Blockchain</a>
-      <a href="{{ url_for('ngo_verification_page') }}">NGO Verification</a>
-      <a href="{{ url_for('switch_role', new_role='donor') }}">Donor Role</a>
-      <a href="{{ url_for('switch_role', new_role='recipient') }}">Recipient Role</a>
-      <a href="{{ url_for('switch_role', new_role='home_user') }}">Home Role</a>
-      <a href="{{ url_for('logout') }}">Logout</a>
-    </div>
-  </nav>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Food Share home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span><strong>FoodShare</strong><small>Waste less. Share more.</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <nav class="nav-links" aria-label="Primary navigation">
+      {% if session.user_role == 'donor' %}<a href="{{ url_for('donor_dashboard') }}" class="{% if request.endpoint == 'donor_dashboard' %}active{% endif %}">Donations</a>{% endif %}
+      {% if session.user_role == 'recipient' %}<a href="{{ url_for('recipient_dashboard') }}" class="{% if request.endpoint == 'recipient_dashboard' %}active{% endif %}">Discover</a>{% endif %}
+      {% if session.user_role == 'home_user' %}<a href="{{ url_for('home_user_dashboard') }}" class="{% if request.endpoint == 'home_user_dashboard' %}active{% endif %}">Recipes</a>{% endif %}
+      <a href="{{ url_for('blockchain_history') }}" class="{% if request.endpoint == 'blockchain_history' %}active{% endif %}">Impact</a>
+      <a href="{{ url_for('ngo_verification_page') }}" class="{% if request.endpoint == 'ngo_verification_page' %}active{% endif %}">NGO</a>
+      <details class="role-menu">
+        <summary>Switch role</summary>
+        <div class="role-menu-items">
+          <a href="{{ url_for('switch_role', new_role='donor') }}">Donor</a>
+          <a href="{{ url_for('switch_role', new_role='recipient') }}">Recipient</a>
+          <a href="{{ url_for('switch_role', new_role='home_user') }}">Home user</a>
+        </div>
+      </details>
+      <a class="logout-link" href="{{ url_for('logout') }}">Log out</a>
+    </nav>
+  </header>
   {% endif %}
   <main>
     {% with messages=get_flashed_messages(with_categories=true) %}

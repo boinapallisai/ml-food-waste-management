@@ -1,19 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Recipient Dashboard{% endblock %}
 {% block content %}
-<h1>Recipient Dashboard</h1>
-<div class="card">
-  <h2>Available food</h2>
+<div class="page-heading">
+  <div><p class="eyebrow">Recipient dashboard</p><h1>Find food nearby.</h1></div>
+</div>
+<section class="card">
+  <h2>Available now</h2>
   {% if available_foods %}
-  <div class="grid">
+  <div class="grid" style="margin-top:18px;">
     {% for food in available_foods %}
-    <article class="card">
+    <article class="card listing-card">
       <h3>{{ food.item_name }}</h3>
-      <p><strong>Quantity:</strong> {{ food.quantity }}</p>
-      <p><strong>Expiry:</strong> {{ food.expiry_time }}</p>
-      <p><strong>Location:</strong> {{ food.location }}</p>
+      <span class="status-pill">Available</span>
+      <p><strong>Quantity</strong><br>{{ food.quantity }}</p>
+      <p><strong>Expiry</strong><br>{{ food.expiry_time }}</p>
+      <p><strong>Location</strong><br>{{ food.location }}</p>
       <form action="{{ url_for('reserve_food', food_id=food.id) }}" method="post">
-        <button type="submit">Reserve</button>
+        <button class="full-button" type="submit">Reserve this food</button>
       </form>
     </article>
     {% endfor %}
