@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Donor Dashboard{% endblock %}
+{% block content %}
+<h1>Donor Dashboard</h1>
+<div class="card">
+  <h2>Add food listing</h2>
+  <form action="{{ url_for('add_food') }}" method="post">
+    <label for="item_name">Item name</label>
+    <input id="item_name" name="item_name" required>
+    <label for="quantity">Quantity</label>
+    <input id="quantity" name="quantity" required>
+    <label for="expiry_time">Expiry time</label>
+    <input id="expiry_time" name="expiry_time" required>
+    <label for="location">Location</label>
+    <input id="location" name="location" required>
+    <input name="latitude" type="hidden">
+    <input name="longitude" type="hidden">
+    <button type="submit" style="margin-top:1rem;">Add food</button>
+  </form>
+</div>
+<div class="card">
+  <h2>My listings</h2>
+  {% if food_listings %}
+  <table>
+    <thead><tr><th>Item</th><th>Quantity</th><th>Expiry</th><th>Location</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for food in food_listings %}
+      <tr><td>{{ food.item_name }}</td><td>{{ food.quantity }}</td><td>{{ food.expiry_time }}</td><td>{{ food.location }}</td><td class="status">{{ food.status }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No food listings yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

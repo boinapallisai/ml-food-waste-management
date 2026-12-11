@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ml-food-waste-management
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /login
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/food_waste_management.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SPOONACULAR_API_KEY
+        sync: false
+    disk:
+      name: food-waste-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Blockchain History{% endblock %}
+{% block content %}
+<h1>Blockchain History</h1>
+<div class="card">
+  <p><strong>Chain valid:</strong> {{ 'Yes' if blockchain_valid else 'No' }}</p>
+  <p><strong>Total blocks:</strong> {{ total_blocks }}</p>
+</div>
+<div class="card">
+  {% if all_transactions %}
+  <table>
+    <thead><tr><th>Block hash</th><th>Item</th><th>Status</th><th>Donor</th><th>Recipient</th></tr></thead>
+    <tbody>
+    {% for tx in all_transactions %}
+      <tr>
+        <td>{{ tx.block.hash }}</td>
+        <td>{{ tx.food_item.item_name if tx.food_item else tx.data.item_name }}</td>
+        <td>{{ tx.data.status }}</td>
+        <td>{{ tx.donor.name if tx.donor else tx.data.donor_id }}</td>
+        <td>{{ tx.recipient.name if tx.recipient else 'None' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No blockchain transactions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

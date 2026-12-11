@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Choose Role{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:2rem auto;">
+  <h1>Choose your role</h1>
+  <form method="post">
+    <label><input type="radio" name="role" value="donor" required> Donor</label>
+    <label><input type="radio" name="role" value="recipient" required> Recipient</label>
+    <label><input type="radio" name="role" value="home_user" required> Home User</label>
+    <button type="submit" style="margin-top:1rem;">Continue</button>
+  </form>
+</div>
+{% endblock %}

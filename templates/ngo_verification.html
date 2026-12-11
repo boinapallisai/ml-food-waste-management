@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}NGO Verification{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;">
+  <h1>NGO Verification</h1>
+  <p>Status: <strong>{{ user.ngo_verification_status or 'none' }}</strong></p>
+  {% if user.ngo_verification_status == 'pending' %}
+  <p>Your verification request is awaiting review.</p>
+  {% elif user.ngo_verification_status == 'approved' %}
+  <p>Your NGO verification is approved.</p>
+  {% else %}
+  <form action="{{ url_for('start_ngo_verification') }}" method="post">
+    <button type="submit">Start verification</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

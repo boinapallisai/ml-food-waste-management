@@ -8,7 +8,10 @@ Run: python migrate_role_system.py
 import sqlite3
 import os
 
-DB_PATH = 'food_waste_management.db'
+DB_PATH = os.environ.get(
+    'DATABASE_PATH',
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), 'food_waste_management.db')
+)
 
 USERS_COLUMNS = {
     'role': "ALTER TABLE users ADD COLUMN role VARCHAR(30)",

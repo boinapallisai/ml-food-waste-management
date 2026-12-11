@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Recipient Dashboard{% endblock %}
+{% block content %}
+<h1>Recipient Dashboard</h1>
+<div class="card">
+  <h2>Available food</h2>
+  {% if available_foods %}
+  <div class="grid">
+    {% for food in available_foods %}
+    <article class="card">
+      <h3>{{ food.item_name }}</h3>
+      <p><strong>Quantity:</strong> {{ food.quantity }}</p>
+      <p><strong>Expiry:</strong> {{ food.expiry_time }}</p>
+      <p><strong>Location:</strong> {{ food.location }}</p>
+      <form action="{{ url_for('reserve_food', food_id=food.id) }}" method="post">
+        <button type="submit">Reserve</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted">No food is currently available.</p>{% endif %}
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Reserved</h2>
+    {% for food in reserved_foods %}
+      <article>
+        <strong>{{ food.item_name }}</strong> - {{ food.quantity }}
+        <form action="{{ url_for('mark_feeded', food_id=food.id) }}" method="post" style="margin-top:.5rem;">
+          <button type="submit">Mark as feeded</button>
+        </form>
+      </article>
+    {% else %}<p class="muted">No reserved food.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h2>Completed</h2>
+    {% for food in feeded_foods %}
+      <p><strong>{{ food.item_name }}</strong> - {{ food.quantity }}</p>
+    {% else %}<p class="muted">No completed food.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

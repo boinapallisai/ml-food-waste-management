@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+food_waste_management.db
+.env
